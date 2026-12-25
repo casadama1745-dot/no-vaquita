@@ -1,0 +1,13 @@
+{
+  "name": "no-vaquita",
+  "description": "바키타 금지 — AI의 뻔한 답을 미리 지운 숙제 안내문 (출처: GenRank.com)",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.2" },
+  "scripts": {
+    "sample": "node sample.mjs",
+    "update": "node update.mjs",
+    "build": "node match.mjs && node build.mjs",
+    "check": "node check.mjs"
+  }
+}

@@ -1,0 +1,6 @@
+# AI 답변 원문과 견본 자료는 저장소에 올리지 않는다
+.cache/
+data-sample/
+node_modules/
+*.tmp
+.env

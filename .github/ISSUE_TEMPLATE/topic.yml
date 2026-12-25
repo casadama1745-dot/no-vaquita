@@ -1,0 +1,19 @@
+name: 과제 신청
+description: 이름을 지운 안내문으로 만들고 싶은 조사 숙제를 알려 주세요
+title: "[과제] "
+labels: ["과제 신청"]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: 어떤 조사 숙제인가요?
+    validations:
+      required: true
+  - type: input
+    id: grade
+    attributes:
+      label: 몇 학년 숙제인가요?
+  - type: textarea
+    id: list
+    attributes:
+      label: 대신 고를 이름의 공공 목록이 있으면 주소를 적어 주세요

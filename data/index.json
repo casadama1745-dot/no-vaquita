@@ -1,0 +1,47 @@
+{
+ "source": "GenRank.com",
+ "site": "https://www.genrank.com/ko-kr",
+ "sample": false,
+ "checked_at": "2026-12-25T07:44:33.694Z",
+ "fetched_at": "2026-12-25T07:46:22.334Z",
+ "latest": "2026-12-20",
+ "weeks": [
+  "2026-12-20",
+  "2026-12-13",
+  "2026-12-06",
+  "2026-11-29"
+ ],
+ "measuring": "",
+ "state": "ok",
+ "note": "",
+ "calls": 51,
+ "quota_left": {
+  "day": "718",
+  "month": "9800"
+ },
+ "topics": {
+  "animals-wildlife": {
+   "week": "2026-12-20",
+   "questions": 1,
+   "ranked": 66
+  },
+  "places-travel-countries": {
+   "week": "2026-12-20",
+   "questions": 7,
+   "ranked": 86
+  },
+  "people-historical": {
+   "week": "2026-12-20",
+   "questions": 3,
+   "ranked": 59
+  }
+ },
+ "runs": [
+  {
+   "at": "2026-12-25T07:44:33.694Z",
+   "calls": 51,
+   "state": "ok",
+   "note": ""
+  }
+ ]
+}

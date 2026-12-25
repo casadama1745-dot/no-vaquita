@@ -1,0 +1,303 @@
+/* 바키타 금지 — 원고지와 빨간 색연필.
+   색은 여섯 가지이고 쓰임이 하나씩 정해져 있다. 빨강은 지운 이름에만, 노랑은 찜한 이름에만 쓴다.
+   여백은 8의 배수. --mm 은 종이 위의 1mm 로, 넓은 화면에서는 3.3px, 인쇄할 때는 진짜 1mm 다. */
+/*FONTS*/
+:root{
+  --desk:#DDE3DC; --sheet:#FFFFFF; --line:#9CC3A5; --ink:#1F2421; --soft:#56605A; --red:#D4322B; --mark:#FFE66B;
+  --names:"NV Names","Noto Serif KR","AppleMyungjo","Batang",serif;
+  --text:"NV Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --c:calc((min(100vw,560px) - 36px)/9); --side:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{background:var(--desk);color:var(--ink);font:400 17px/1.65 var(--text);word-break:keep-all;overflow-wrap:break-word;padding-bottom:104px}
+body.plain{padding-bottom:40px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;text-align:left}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+ol,ul{list-style:none}
+small{font-size:14px;color:var(--soft);font-weight:400}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+del{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:.16em}
+h1,h2,h3{font-family:var(--names);font-weight:700;line-height:1.36;letter-spacing:-.01em}
+.wrap{max-width:560px;margin:0 auto;padding:0 var(--side)}
+.wide{max-width:720px}
+
+/* ---------- 머리 ---------- */
+.sample{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font-weight:700;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:center;height:48px;max-width:1152px;margin:0 auto;padding:0 var(--side)}
+.logo{font:700 20px/48px var(--names);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;margin-right:-8px}
+.top nav a{font-size:15px;line-height:48px;padding:0 8px;text-decoration:none;white-space:nowrap}
+.top nav a:hover,.top nav [aria-current]{text-decoration:underline}
+
+/* ---------- 이어 하기: 전에 만든 안내문이 있을 때만 맨 위에 놓이는 쪽지 ---------- */
+.again{display:block;background:var(--sheet);border-bottom:2px solid var(--ink);padding:10px 12px;margin:8px 0 16px;text-decoration:none;font-size:15px;line-height:1.5}
+.again b{display:block;font:700 18px/1.5 var(--names);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- 고치는 문장 ---------- */
+.ask h1{font-size:24px;margin:8px 0 4px}
+.ask .forwhat{font-size:16px;line-height:1.5;margin:0 0 4px}
+.say p{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:18px;min-height:56px;white-space:nowrap}
+.say p+p{margin-top:0}
+.blank{position:relative;display:inline-flex;align-items:center;height:48px;background:var(--sheet);border-bottom:2px solid var(--ink);padding:0 10px;font-weight:700;cursor:pointer}
+.blank select{appearance:none;border:0;background:none;height:48px;font-weight:700;padding-right:24px;margin-right:-4px;cursor:pointer}
+.blank.pick::after{content:"";position:absolute;right:12px;top:20px;width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.blank.num{padding:0}
+.blank.num input{width:56px;height:48px;border:0;background:none;text-align:center;font-weight:700;appearance:textfield;-moz-appearance:textfield}
+.blank.num input::-webkit-inner-spin-button,.kid input::-webkit-inner-spin-button{appearance:none;margin:0}
+.say .gap{margin-left:6px}
+.blank input[type=date]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.tell{font-size:15px;padding:8px 0;color:var(--ink)}
+.tell b{font-family:var(--names)}
+
+/* ---------- 종이: 휴대폰 ---------- */
+.paper{background:var(--sheet);padding:16px var(--side) 24px;margin-top:8px}
+.paper h2{font-size:20px}
+.paper h3{font-size:18px;display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.paper h3 small{font-family:var(--text)}
+.p-head{display:none}
+.wongo{position:relative;font:700 calc(var(--c)*.62)/calc(var(--c)*1.2) var(--names);
+  --adv:.966; --sp:.27; letter-spacing:calc(var(--c)*(1 - .62*var(--adv))); word-spacing:calc(var(--c)*.62*(var(--adv) - var(--sp)));
+  width:calc(var(--c)*9.19 + 1px);word-break:break-all;overflow-wrap:anywhere;margin:4px 0 0;z-index:0;padding-left:calc(var(--c)*.19)}
+.wongo::before{content:"";position:absolute;z-index:-1;left:0;top:calc(var(--c)*.1);height:calc(100% - var(--c)*.18);width:calc(var(--c)*9 + 1px);background:url(cells-9.svg) 0 0/calc(var(--c)*9) auto no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.wongo a,.wongo del,.wongo mark{text-decoration-line:none;color:inherit}
+.wongo del{text-decoration:line-through var(--red) calc(var(--c)*.12)}
+.wongo.waxed del{text-decoration-line:none}
+.wongo mark{white-space:nowrap;background:none;font-style:normal;outline:calc(var(--c)*.06) solid var(--ink);outline-offset:calc(var(--c)*-.05)}
+.wax{position:absolute;background:0 0/100% 100% no-repeat;pointer-events:none;mix-blend-mode:multiply}
+.draw .wax{animation:rub .25s cubic-bezier(.4,0,.5,1) both;animation-delay:calc(var(--k)*.24s + .35s)}
+@keyframes rub{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion:reduce){.draw .wax,.fresh .hi{animation:none}}
+.src{font-size:14px;line-height:1.55;color:var(--soft);padding:8px 0 0}
+.more{display:block;width:100%;height:48px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rows{margin-top:24px}
+.rows ol{border-top:1px solid var(--line);margin-top:8px}
+.rows li{border-bottom:1px solid var(--line)}
+.line{display:grid;grid-template-columns:48px 1fr;width:100%;padding:12px 0;min-height:52px;line-height:28px}
+.line b{font-size:16px}
+.line span{font:700 17px/28px var(--names);display:flex;flex-wrap:wrap;gap:0 14px}
+.line i{font-style:normal;white-space:nowrap}
+.line:hover{background:color-mix(in srgb,var(--line) 22%,transparent)}
+.write,.p-foot,.oneline,.byno{display:none}
+/* 번호판: 한 줄에 여섯, 칸 선은 원고지와 같은 연두. 휴대폰에서만 쓴다 */
+.hint{font-weight:700;font-size:16px;padding:12px 0 8px}
+.hint small{font-weight:400;margin-left:4px}
+.jump{display:grid;grid-template-columns:repeat(6,1fr);border:solid var(--line);border-width:1px 0 0 1px}
+.jump button{height:48px;text-align:center;font:700 18px/48px var(--text);border:solid var(--line);border-width:0 1px 1px 0;background:var(--sheet)}
+.jump .done{background:var(--mark)}
+.jump [aria-current]{background:var(--ink);color:#fff}
+.byno h4{font:700 22px/1.4 var(--names);margin-top:20px;padding-bottom:4px;border-bottom:1px solid var(--ink)}
+.undo{min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.note:empty{display:none}
+.code{white-space:nowrap;letter-spacing:.02em}
+
+/* ---------- 근거 ---------- */
+.why{padding-top:32px}
+.why h1{text-wrap:balance}
+.why h1 mark{background:none;color:inherit;outline:3px solid var(--ink);outline-offset:1px;margin-right:4px}   /* 사람 이름은 긋지도 칠하지도 않고 네모로 묶는다 */
+.why h1+p{margin-top:12px}
+.why h2{font-size:22px;margin-bottom:8px}
+.why h3{font-size:18px;margin:32px 0 8px}
+.found{font:700 20px/1.6 var(--names)}
+.found+.found{margin-top:8px}
+.quote{font:700 19px/1.6 var(--names);margin:4px 0}
+.why p+p{margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700;border-bottom-color:var(--ink)}
+td:first-child{font:700 16px/1.5 var(--names);white-space:nowrap}
+.scroll{overflow-x:auto}
+.scroll+.scroll,p+.scroll{margin-top:16px}
+/*PHONE 휴대폰 먼저(360px부터): 이 묶음은 build.mjs 가 모든 HTML 의 <style> 에 넣는다 */
+@media screen and (max-width:559px){
+  /* 누르는 칸 48px 이상, 인쇄 단추는 화면 아래에 고정, 표는 옆으로 밀지 않고 쌓는다 */
+  .btn{min-height:56px}
+  .btn.sm,details summary,.say select,.say input{min-height:48px}
+  .bar{position:fixed;left:0;right:0;bottom:0}
+  .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stack tbody,.stack tr,.stack td{display:block}
+  .stack tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .stack tr:first-child{border-top:1px solid var(--ink)}
+  .stack td{border:0;padding:2px 0;display:grid;grid-template-columns:96px 1fr;gap:8px}
+  .stack td::before{content:attr(data-th);color:var(--soft);font-size:14px;line-height:1.6;word-break:normal}
+  .stack td:first-child{display:block;font-size:18px;white-space:normal;padding-bottom:4px}
+  .stack td:first-child::before{content:none}
+}
+/*/PHONE*/
+.write-list li{border-bottom:1px solid var(--line);padding:12px 0}
+.links li{border-bottom:1px solid var(--line)}
+.links a{display:block;padding:12px 0;text-decoration:none;line-height:1.5}
+.links a b{font:700 18px/1.5 var(--names);display:block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.names{display:flex;flex-wrap:wrap;gap:0 16px;font:700 16px/1.4 var(--names)}
+.names li{padding:0}
+.names a,.names span{display:inline-block;padding:13px 0;text-decoration:none}
+.names a:hover{text-decoration:underline}
+.names small{font-family:var(--text);font-size:13px}
+.foot{font-size:14px;line-height:1.7;color:var(--soft);padding:40px var(--side) 0;max-width:1152px;margin:0 auto}
+.foot p+p{margin-top:4px}
+
+/* ---------- 단추 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;font-weight:700;font-size:18px;line-height:1.3;text-decoration:none;text-align:center;border:2px solid var(--ink);background:var(--sheet)}
+.btn.go{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.sm{min-height:48px;font-size:16px;padding:8px 16px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--desk);border-top:1px solid var(--line);padding:12px var(--side) calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:3fr 2fr;gap:8px}
+.bar .btn{padding:8px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+details.more-set{margin-top:0}
+details summary{cursor:pointer;min-height:48px;line-height:48px;font-weight:700;text-decoration:underline;text-underline-offset:4px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.set{display:grid;gap:8px;padding:8px 0 16px}
+.set label,.set .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.set input[type=text]{flex:1 1 140px;min-width:0;height:48px;border:0;border-bottom:2px solid var(--ink);background:var(--sheet);padding:0 12px}
+.seg{display:inline-flex;border:2px solid var(--ink);background:var(--sheet)}
+.seg button{min-height:48px;min-width:48px;padding:0 14px;font-weight:700;text-align:center}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.note{font-size:15px;line-height:1.55}
+
+dialog{border:0;background:var(--sheet);color:var(--ink);width:min(100vw,480px);max-width:none;margin:auto auto 0;padding:24px var(--side) calc(24px + env(safe-area-inset-bottom))}
+dialog::backdrop{background:rgba(31,36,33,.45)}
+dialog h2{font-size:22px;margin-bottom:8px}
+.swap li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);min-height:68px}
+.swap a{display:block;padding:9px 0;text-decoration:none}
+.swap b{display:block;font:700 20px/1.35 var(--names);overflow-wrap:anywhere}
+.swap a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.swap small{display:block;line-height:1.4}
+.swap button{min-height:48px;padding:0 0 0 12px;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* ---------- 찜판 ---------- */
+.board{max-width:1152px;margin:0 auto;padding:0 var(--side)}
+.board .jump{margin-top:8px}
+.codeform{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:end;padding:8px 0 16px}
+.codeform label{grid-column:1/3;font-weight:700;font-size:16px;line-height:32px}
+.codeform input{min-width:0;height:48px;border:0;border-bottom:2px solid var(--ink);background:var(--sheet);padding:0 12px;font-weight:700}
+.codeform .tell{grid-column:1/3}
+.turn{background:var(--sheet);padding:16px var(--side);margin:0 calc(var(--side)*-1)}
+.turn h1{font-size:24px}
+.opts{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+.opt{font:700 22px/1.3 var(--names);min-height:64px;padding:12px 0;border-bottom:2px solid var(--line)}
+.opt small{display:block;font-family:var(--text);line-height:1.5}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed=true]{background:var(--mark);border-color:var(--mark)}
+#other{font:400 17px/1.4 var(--text)}
+.roll{columns:1;margin-top:16px;border-top:1px solid var(--ink)}
+.roll li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.roll button{display:grid;grid-template-columns:64px 1fr;align-items:center;width:100%;min-height:52px;font-weight:700;padding:0 4px}
+.roll .nm{font:700 19px/1.4 var(--names)}
+.hi{background:var(--mark);padding:2px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fresh .hi{animation:hi .32s ease-out both}
+@keyframes hi{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.roll [aria-current=true]{outline:3px solid var(--ink);outline-offset:-3px}
+.roll .done .nm{text-decoration:line-through;text-decoration-thickness:2px}
+.order{background:var(--sheet);padding:24px var(--side);margin:24px calc(var(--side)*-1) 0}
+.order h1,.order h2{font-size:24px}
+.order td{padding:12px 8px 12px 0;font-size:17px}
+.order td:first-child{font-family:var(--text)}
+.order .nm{font:700 19px/1.4 var(--names)}
+.order tr.done .nm{text-decoration:line-through;text-decoration-thickness:2px}
+
+/* ---------- 아이 화면 ---------- */
+.kid{max-width:480px;margin:0 auto;padding:0 var(--side)}
+.kid h1{font-size:28px;margin:16px 0}
+.kid .no{display:flex;gap:8px;align-items:center}
+.kid .no input{width:120px;height:72px;font-size:36px;font-weight:700;text-align:center;border:0;border-bottom:3px solid var(--ink);background:var(--sheet)}
+.kid h2{font-size:22px;margin:24px 0 8px}
+.kid .opt{display:block;width:100%;background:var(--sheet);font-size:26px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.kid .opt:active{background:var(--mark)}
+.kid .note{margin-top:16px}
+.teacher{margin:32px 0 16px;border-top:1px solid var(--ink)}
+.kid .teacher h2{font-size:20px;margin:16px 0 4px}
+.teacher p{font-size:16px}
+.teacher .btn{flex:1 1 auto}
+.show{position:fixed;inset:0;z-index:9;background:var(--mark);display:flex;flex-direction:column;justify-content:center;padding:24px;overflow:auto}
+.show p{font-size:18px}
+.show .big{font:700 clamp(26px,min(13vw,calc((100vw - 48px)/var(--len,6)*1.02)),88px)/1.25 var(--names);margin:8px 0 24px;white-space:nowrap}
+.nb{white-space:nowrap}
+.show .acts{flex-direction:column}
+.stop{background:var(--sheet);padding:16px;margin:16px 0}
+
+/* ---------- 넓은 화면: 종이를 A4 그대로 보여 준다 ---------- */
+@media screen and (min-width:960px){
+  :root{--mm:3.3px;--side:24px}
+  body{padding-bottom:64px}
+  .desk{display:grid;grid-template-columns:minmax(320px,1fr) calc(var(--mm)*210);gap:0 56px;max-width:1152px;margin:0 auto;padding:16px 24px 0;align-items:start}
+  .desk .ask,.desk .why{max-width:none;padding-left:0;padding-right:0}
+  .desk .paper{grid-column:2;grid-row:1/4}
+  .ask h1{font-size:27px;margin:16px 0 8px}
+  .ask .forwhat{font-size:17px;margin:0 0 16px}
+  .bar{position:static;background:none;border:0;padding:16px 0 0;grid-column:1}
+  .desk .why{padding-top:40px}
+  .paper .more,.board .jump{display:none}
+  .codeform{grid-template-columns:auto 280px auto;justify-content:start;align-items:center;gap:0 16px;padding:0 0 16px}
+  .codeform label{grid-column:1}
+  .roll{columns:3;column-gap:40px}
+  .turn{padding:24px;margin:0}
+  .turn h1{font-size:32px}
+  .opts{gap:0 40px}
+  .opt{font-size:32px;padding:12px 0}
+  .order{margin:32px 0 0;padding:32px 40px}
+  .roll .nm{font-size:22px}
+  dialog{margin:auto}
+}
+@media screen and (min-width:1400px){:root{--mm:3.6px}.desk,.top,.foot{max-width:1280px}}
+
+/* ---------- A4 한 장 (넓은 화면 · 인쇄) ---------- */
+@media print{:root{--mm:1mm} @page{size:A4;margin:0}}
+@media screen and (min-width:960px),print{
+  .paper{--c:calc(var(--mm)*9.1);width:calc(var(--mm)*210);height:calc(var(--mm)*296.5);margin:0;padding:calc(var(--mm)*13) calc(var(--mm)*14) calc(var(--mm)*9);display:flex;flex-direction:column;overflow:hidden;font-size:calc(var(--mm)*3.7);line-height:1.45}
+  .paper .p-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 calc(var(--mm)*6);border-bottom:calc(var(--mm)*.5) solid var(--ink);padding-bottom:calc(var(--mm)*2.6)}
+  .paper .p-title{font-size:calc(var(--mm)*8.4);line-height:1.2;grid-column:1/3;margin-bottom:calc(var(--mm)*2.4)}
+  .paper .p-due{font-size:calc(var(--mm)*4.1)}
+  .paper .p-who{display:flex;gap:calc(var(--mm)*1.4);font-size:calc(var(--mm)*3.9);align-items:end}
+  .paper .p-who i{display:inline-block;width:calc(var(--mm)*9);border-bottom:1px solid var(--ink)}
+  .paper .p-who i:last-child{width:calc(var(--mm)*26)}
+  .paper h3{font-size:calc(var(--mm)*4.9);margin-top:calc(var(--mm)*3.4)}
+  .paper small,.paper .src{font-size:calc(var(--mm)*2.85)}
+  .paper .src{padding-top:calc(var(--mm)*1.2);line-height:1.4}
+  .paper .wongo{width:calc(var(--c)*20.19 + 1px);margin-top:calc(var(--mm)*1.4);line-height:calc(var(--c)*1.16);max-height:none}
+  .paper .wongo::before{top:calc(var(--c)*.08);height:calc(100% - var(--c)*.14);width:calc(var(--c)*20 + 1px);background-image:url(cells-20.svg);background-size:calc(var(--c)*20) auto}
+  .paper .oneline{display:flex;align-items:end;gap:calc(var(--mm)*2);font-size:calc(var(--mm)*3.5);padding-top:calc(var(--mm)*2.6)}
+  .paper .oneline i{flex:1;border-bottom:1px solid var(--ink)}
+  .paper .rows{margin-top:0;flex:1;display:flex;flex-direction:column;min-height:0}
+  .paper .rows ol{flex:1;display:flex;flex-direction:column;margin-top:calc(var(--mm)*1.4);min-height:0}
+  .paper .rows li{flex:1;display:flex;min-height:0}
+  .paper .line{grid-template-columns:calc(var(--mm)*14) 1fr;padding:0;min-height:0;align-items:center;line-height:1.2}
+  .paper .line b{font-size:calc(var(--mm)*var(--fs,3.7))}
+  .paper #rest{font-size:calc(var(--mm)*2.45);line-height:1.35}
+  .paper .line span{display:grid;grid-template-columns:repeat(var(--k,5),1fr);gap:0;font-size:calc(var(--mm)*var(--fs,3.75));line-height:1.1}
+  .paper .line .lg{letter-spacing:-.08em;font-size:.86em}
+  .paper .line .xl{letter-spacing:-.1em;font-size:.72em}
+  .paper .write{display:grid;grid-template-columns:1fr calc(var(--mm)*28);gap:0 calc(var(--mm)*7);margin-top:calc(var(--mm)*3.4);align-items:end}
+  .paper .write dl{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--mm)*3.1) calc(var(--mm)*3);align-items:end;font-size:calc(var(--mm)*3.6)}
+  .paper .write dt{font-weight:700}
+  .paper .write dd{border-bottom:1px solid var(--ink);height:1.2em}
+  .paper .qr svg{display:block;width:calc(var(--mm)*28);height:calc(var(--mm)*28)}
+  .paper .qr p{font-size:calc(var(--mm)*2.7);line-height:1.35;text-align:center}
+  .paper .p-foot{display:block;font-size:calc(var(--mm)*2.7);line-height:1.45;border-top:1px solid var(--line);margin-top:calc(var(--mm)*2.6);padding-top:calc(var(--mm)*1.6)}
+  .paper .p-foot b{font-size:calc(var(--mm)*3.1)}
+  .paper #teach{font-size:calc(var(--mm)*2.9);margin-bottom:calc(var(--mm)*.8)}
+  .paper #teach b{font-size:inherit}
+}
+@media screen and (min-width:960px){.paper{box-shadow:8px 10px 0 rgba(31,36,33,.12)}}
+@media screen and (max-width:959px){.fold .byno{display:block}.fold ol,.roll .none{display:none}.paper{padding-left:max(var(--side),calc(50vw - 262px));padding-right:max(var(--side),calc(50vw - 262px))}.wongo.clip{overflow:hidden;max-height:calc(var(--c)*2.4)}}
+@media print{
+  body{background:#fff;padding:0}
+  .top,.ask,.why,.bar,.foot,.sample,dialog,.turn,.roll,.acts,.noprint,.paper .more{display:none!important}
+  .desk,.board{display:block;margin:0;padding:0;max-width:none}
+  .paper{color:#000}
+  /* 학교 복사기는 흑백일 수 있다: 빨간 줄 대신 검은 두 줄 */
+  .wax{display:none}
+  .wongo del,.wongo.waxed del{text-decoration:line-through double #000 calc(var(--mm)*.45)}
+  .paper .wongo{clip-path:inset(0 calc(var(--c)*.17) 0 0)}   /* 줄 끝 글자의 두 줄이 원고지 밖으로 삐져나오지 않게 */
+  .line:hover{background:none}
+  .paper .stamp{display:block!important}
+  #rest del{text-decoration:line-through 1px #000}
+  .board>*:not(.order){display:none!important}
+  .order{margin:0;padding:14mm;width:210mm}
+}
+.stamp{font-size:14px;font-weight:700}
