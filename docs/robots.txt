@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://casadama1745-dot.github.io/no-vaquita/sitemap.xml
