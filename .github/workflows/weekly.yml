@@ -1,0 +1,71 @@
+name: 이번 주 이름 받기와 배포
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "data/**"]
+  schedule:                      # 일요일 03:17 · 06:17 · 12:17 (한국 시각). 새 주 측정이 끝났을 때만 새로 받는다
+    - cron: "17 18 * * 6"
+    - cron: "17 21 * * 6"
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 묶음 풀기 (처음 한 번, 휴대폰으로 올렸을 때)
+        run: |
+          if [ -f no-vaquita.zip ]; then
+            python3 -m zipfile -e no-vaquita.zip . && rm no-vaquita.zip
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -qm "처음 올리기" && git push
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: 이번 주 답변 받기 → 이름 가르기 → 화면 만들기
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: node update.mjs
+      - name: 배포 전 검사 (어긋나면 여기서 멈춤)
+        run: node check.mjs
+      - name: 만든 페이지와 주간 자료를 저장소에 남기기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs README.md
+          if [ -d data ]; then git add -A data; fi
+          git diff --cached --quiet || git commit -m "이번 주 이름으로 안내문 다시 만들기"
+          git pull --rebase --autostash && git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: 배포한 주소를 손님처럼 열어 보고 README 에 적기
+        if: success()
+        continue-on-error: true
+        run: node check-live.mjs "${{ steps.deploy.outputs.page_url }}"
+      - name: 확인 결과 남기기
+        run: |
+          git add README.md
+          git diff --cached --quiet || (git commit -m "배포 확인 결과 적기" && git pull --rebase --autostash && git push)
