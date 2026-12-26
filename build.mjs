@@ -1,4 +1,9 @@
 /* build.mjs — data/ 의 자료로 docs/ 의 모든 페이지를 만든다. 내용은 전부 첫 HTML 에 글로 들어간다.
+   쪽마다 제목·설명·공유 그림을 따로 만든다: page({ file, title, desc, og, body }) 가 <title>, meta description, og:title, og:description, og:image(og/이름.png, 1200×630)를 쓴다.
+     첫 화면   바키타 금지 — AI의 뻔한 답을 미리 지운 숙제 안내문   og/home.png
+     질문      AI에게 이렇게 물었습니다: 질문 글                     og/q-질문.png
+     이름      그 이름과 대신 고를 이름                              og/ 이름마다 한 장
+     check.mjs 가 모든 쪽을 열어 제목이 겹치거나 설명·공유 그림이 빠지면 배포를 멈춘다.
    실행: node build.mjs            (GitHub Actions 가 배포 주소를 SITE_URL 로 넘기면 절대 주소·QR·사이트맵까지 채운다) */
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +20,9 @@ if (!live.length) { console.log("열 수 있는 과제가 없어 화면을 바�
 const main = live[0], safe = s => s.replace(/[<>:"/\\|?*%#]+/g, "-").replace(/\s+/g, "-"), enc = s => s.split("/").map(encodeURIComponent).join("/");
 const gc = t => `${G}/c/${genrankKey(t)}`, gq = s => `${G}/q/${encodeURIComponent(s)}`, ge = s => `${G}/e/${encodeURIComponent(s)}`;
 const PHONE_AT = /\/\*PHONE[\s\S]*?\/\*\/PHONE\*\/\n?/, PHONE = (fs.readFileSync(at("style.css"), "utf8").match(PHONE_AT) || [""])[0].replace(/\/\*PHONE[^\n]*\n/, "/* 휴대폰 먼저, 360px부터 */\n").replace(/\/\*\/PHONE\*\/\n?/, "").trim();      // 휴대폰 규칙은 HTML 안에 넣어 첫 화면과 함께 읽힌다
-const pages = [], ogs = [];
+// 색·글꼴·원고지 칸 크기도 HTML 안에 넣는다. style.css 를 기다리지 않고 첫 화면이 제 색으로 뜬다
+const LOOK = (fs.readFileSync(at("style.css"), "utf8").match(/\/\*LOOK[^\n]*\n([\s\S]*?)\/\*\/LOOK\*\//) || ["", ""])[1].trim();
+const pages = [], ogs = [], metas = new Map();
 const top = m => m.said.slice(0, 3).map(s => s.name), list3 = a => a.join("·"), wk = m => `${m.week} 주 측정`;
 const cutName = t => t.cut || "AI가 많이 말한 이름", gone = t => t.cut || "지운 이름", five = t => t.counter === "분" ? "다섯 분" : "5가지", tag = t => t.mark === "box" ? "mark" : "del";
 // 받은 시각은 한국 시각으로 적는다
@@ -48,7 +55,7 @@ const inline = o => JSON.stringify(o).replace(/</g, "\\u003c");
 // ---------- 페이지 틀 ----------
 function page({ file, title, desc, body, data, kind: k = "", nav = "", og, cls = "", robots = true, abs = false }) {
   const depth = file.split("/").length - 1, base = abs && SITE ? SITE : "../".repeat(depth) || "./", clean = file.replace(/index\.html$/, ""), url = SITE + enc(clean), img = `og/${og.name}.png`;
-  ogs.push(og);
+  ogs.push(og); metas.set(clean, { title, desc, img });
   const link = (h, s, id) => `<a href="${base}${h}"${nav === id ? ' aria-current="page"' : ""}>${s}</a>`;
   save(at(OUT, file), `<!doctype html>
 <html lang="ko" data-base="${base}">
@@ -63,6 +70,7 @@ function page({ file, title, desc, body, data, kind: k = "", nav = "", og, cls =
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#DDE3DC">
 <link rel="icon" href="${base}icon.svg" type="image/svg+xml">
 <link rel="preload" href="${base}names-1.woff" as="font" type="font/woff" crossorigin>
+<style>${LOOK}</style>
 <link rel="stylesheet" href="${base}style.css">
 <style>${PHONE}</style>
 </head>
@@ -90,6 +98,8 @@ function facts(t, m) {
   const g = groups(m).filter(([, x]) => x.all > 9 && x.no < x.all).sort((a, b) => b[1].no / b[1].all - a[1].no / a[1].all)[0]; if (g && !zero.length) out.push(`가장 드물게 나온 갈래는 ${g[0]}입니다. ${g[1].all}${c} 가운데 ${g[1].no}${j(c, "이", "가").slice(c.length)} 한 번도 나오지 않았습니다.`.replace(`${g[1].no}${j(c, "이", "가").slice(c.length)}`, `${g[1].no}${j(c, "이", "가")}`));
   return out;
 }
+// 첫 화면의 한 줄: 가장 뜻밖인 사실 하나. 숫자는 자료에서 센다
+const lead = (t, m) => { const n = t.what === "나라" ? "나라" : t.listShort; return `AI 답변 ${m.answers}개에 한 번도 나오지 않은 ${j(n, "이", "가")} ${m.table.length}${t.counter} 가운데 <b>${m.count[0]}${t.counter}</b>입니다.`; };
 const example = (t, m) => {
   const hit = m.table.filter(r => r.s === 1).sort((a, b) => b.n - a.n)[0], within = r => r.w !== r.name && NV.norm(r.w).includes(NV.norm(r.name)), hold = m.table.find(r => r.s === 2 && within(r)) || m.table.find(r => r.s === 2), no = free(m).find(r => r.same.length && (t.easy || []).includes(r.group)) || free(m)[0];
   const row = (r, res, why) => [`<a href="~${r.s === 1 ? eHref(m.said.find(s => s.i === r.i)) : nHref(t, r)}">${e(r.name)}</a>`, e([r.name, ...r.same.slice(0, 2), r.latin].filter(Boolean).join(", ")), res, why];
@@ -106,7 +116,8 @@ function sheet(t, m, home) {
 <section class="ask wrap">
 <a class="again" id="again" href="~board/" hidden></a>
 <h1>AI의 뻔한 답을 미리 지운 조사 숙제 안내문을 만듭니다.</h1>
-<p class="forwhat">온 반이 같은 답을 써 오지 않게, 번호마다 다른 이름을 줍니다.</p>
+<p class="forwhat">온 반이 같은 답을 써 오지 않게, 선생님이 번호마다 다른 이름을 나눠 줍니다.</p>
+<p class="fact">${lead(t, m)}</p>
 <form class="say" id="say">
 <p><label class="blank pick"><span class="vh">과제</span><select name="t">${live.map(x => `<option value="${x.t.id}"${x.t === t ? " selected" : ""}>${e(x.t.title)}</option>`).join("")}</select></label> ${e(t.ask)}</p>
 <p>우리 반 <label class="blank num"><span class="vh">인원</span><input name="n" type="number" inputmode="numeric" min="1" max="${NV.MAX_N}" value="${n}"></label><span id="count">${u ? "모둠" : "명"}</span><span class="gap">발표</span> <label class="blank"><span class="vh">발표 날짜</span><span class="due short">${NV.day(DUE, 1)}</span><input name="d" type="date" value="${DUE}"></label></p>
@@ -162,6 +173,9 @@ ${fresh.length ? `<h3>지난주에는 없다가 이번 주에 지운 이름</h3>
 ${m.said.length > 12 ? `<details><summary>나머지 ${m.said.length - 12}개 보기</summary><ul class="names">${m.said.slice(12).map(s => `<li>${nameA(s)} <small>${s.n}번</small></li>`).join("")}</ul></details>\n` : ""}<p class="src">숫자는 답변 ${m.answers}개 가운데 그 이름이 나온 답변 수입니다. 이름을 누르면 대신 고를 이름이 나옵니다. ${srcLine(t, m)}</p>
 <details><summary>답변에 나오지 않은 이름 ${m.count[0]}${t.counter} 모두 보기</summary><ul class="names">${free(m).map(r => `<li>${rowA(t, r)}</li>`).join("")}</ul></details>
 ${held(m).length ? `<details><summary>가릴 수 없어 싣지 않은 이름 ${m.count[2]}${t.counter} 보기</summary><ul class="names">${held(m).map(r => `<li>${rowA(t, r)}</li>`).join("")}</ul></details>` : ""}
+<h3>인터넷이 느리거나 새 이름을 못 받은 날</h3>
+${tbl(["상황", "화면에 나오는 말"], [["느릴 때 (1.5초 넘음)", e(NV.SAY.slow())], ["못 불러왔을 때 (8초 넘음)", e(NV.SAY.fail()) + " 다시 불러오기 단추가 함께 나옵니다."], ["GenRank.com에서 못 받았을 때", e(NV.SAY.error(m.week))], ["이번 주 답변이 비어 있을 때", e(NV.SAY.empty())]])}
+<p class="src">막히는 경우를 모두 적은 곳: <a href="~status/">이번 주 이름과 안내 문구</a></p>
 <h3>다른 과제</h3>
 <ul class="links">${others(t)}</ul>${shut.length ? `<p class="src">아직 열지 않은 과제: ${shut.map(x => e(x.title)).join(", ")}. 남는 이름이 모자라거나 아직 답변을 받지 못했습니다.</p>` : ""}
 </section>
@@ -322,6 +336,8 @@ if (fs.existsSync(rd)) {
 | 과제 | 지운 이름 \`/e/\` | 답변에 없던 이름 \`/n/\` | 가릴 수 없던 이름 \`/n/\` | 이름 주소 합 |
 |---|---|---|---|---|
 ${live.map(x => `| [${x.t.title}](${SITE ? SITE + `c/${x.t.id}/` : `docs/c/${x.t.id}/index.html`}) | ${x.m.said.length} | ${x.m.count[0]} | ${x.m.count[2]} | ${x.m.said.length + x.m.count[0] + x.m.count[2]} |`).join("\n")}` };
+  part.쪽별 = `| 쪽 | 제목 (title) | 설명 (meta description) | 공유 그림 (og:image) |\n|---|---|---|---|\n` + [["첫 화면", ""], ["질문", `q/${safe(q0.slug)}/`], ["지운 이름", eHref(e0.s)], ["없던 이름", nHref(t, n0)]].map(([a, p]) => { const x = metas.get(p); return `| ${a} | ${x.title} | ${x.desc.length > 70 ? x.desc.slice(0, 68) + "…" : x.desc} | <img src="docs/${enc(x.img)}" width="150" alt="${a} 공유 그림"> |`; }).join("\n") + `\n\n모두 ${pages.length}쪽, 제목이 같은 쪽은 없습니다. 겹치거나 빠지면 \`check.mjs\`가 배포를 멈춥니다.`;
+  part.놀람 = SAMPLE ? "" : lead(t, m).replace(/<\/?b>/g, "**") + ` AI가 가장 많이 말한 ${NV.josa(m.said[0].name, "은", "는")} ${m.said[0].i < 0 ? "그 목록에 아예 없는 동물입니다" : `${m.said[0].n}번 나왔습니다`}. (${wk(m)}, [GenRank.com ${m.category}](${gc(t)}) 답변 ${m.answers}개)`;
   part.사이트 = SITE ? `**열어 보기**: ${SITE} (로그인 없음). 배포한 뒤 이 주소를 손님처럼 열어 본 결과는 아래 '배포 확인' 표에 있습니다.` : "배포하면 여기에 공개 주소가 적힙니다.";
   let s = fs.readFileSync(rd, "utf8"); for (const [k, v] of Object.entries(part)) s = s.replace(new RegExp(`(<!-- ${k} -->\\n)[\\s\\S]*?(<!-- /${k} -->)`), (_, a, b) => a + v + "\n" + b); save(rd, s);
 }

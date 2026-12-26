@@ -1,5 +1,6 @@
 /* app.js — 고치기, 인쇄, 찜판, 아이 화면. GenRank API 는 부르지 않고 저장해 둔 자료만 읽는다.
-   이름을 받지 않고, 고른 것은 이 기기(localStorage)와 주소 안에만 남긴다. */
+   이름을 받지 않고, 고른 것은 이 기기(localStorage)와 주소 안에만 남긴다.
+   자료를 못 불러오면 화면에 알린다: 1.5초가 넘으면 NV.SAY.slow, 8초가 넘거나 파일이 없으면 NV.SAY.fail 과 '다시 불러오기' 단추(load, talker). */
 (function () {
   "use strict";
   const NV = window.NV, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)], esc = NV.esc;

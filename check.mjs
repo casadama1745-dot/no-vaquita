@@ -97,6 +97,7 @@ ok("나눠 준 QR 이 여는 저장본", got.filter(x => x[1].open).every(([t, m
 
 // ---------- 5. 꾸밈 규칙: 흔한 모양을 쓰지 않는다 ----------
 const css = fs.readFileSync(path.join(DOCS, "style.css"), "utf8").replace(/@font-face\{[^}]*\}/g, "");
+ok("꾸밈 파일의 기본 규칙이 살아 있음", ((x) => /\*\{[^}]*margin:0/.test(x) && /:root\{[^}]*--desk/.test(x) && /<style>:root\{[^}]*--desk/.test(home))(css.replace(/\/\*[\s\S]*?\*\//g, "")));
 ok("그라데이션 없음", !/gradient\(/.test(css + home)); ok("흐림 효과 없음", !/blur\(|backdrop-filter/.test(css)); ok("한쪽 색 띠 없음", !/border-(left|right)\s*:\s*[3-9]px/.test(css)); ok("둥근 카드 없음", !/border-radius/.test(css));
 ok("빨강은 지운 이름에만", (css.match(/var\(--red\)/g) || []).length <= 3); ok("인쇄할 때 검은 두 줄", /@media print[\s\S]*line-through double #000/.test(css));
 

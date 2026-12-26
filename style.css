@@ -2,12 +2,14 @@
    색은 여섯 가지이고 쓰임이 하나씩 정해져 있다. 빨강은 지운 이름에만, 노랑은 찜한 이름에만 쓴다.
    여백은 8의 배수. --mm 은 종이 위의 1mm 로, 넓은 화면에서는 3.3px, 인쇄할 때는 진짜 1mm 다. */
 /*FONTS*/
+/*LOOK 색은 여섯, 쓰임은 하나씩: 빨강은 지운 이름에만, 노랑은 찜한 이름에만. 이름·제목은 바탕체, 나머지는 돋움체. --c 는 원고지 한 칸(휴대폰 한 줄 9칸) */
 :root{
   --desk:#DDE3DC; --sheet:#FFFFFF; --line:#9CC3A5; --ink:#1F2421; --soft:#56605A; --red:#D4322B; --mark:#FFE66B;
   --names:"NV Names","Noto Serif KR","AppleMyungjo","Batang",serif;
   --text:"NV Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --c:calc((min(100vw,560px) - 36px)/9); --side:18px;
 }
+/*/LOOK*/
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
 body{background:var(--desk);color:var(--ink);font:400 17px/1.65 var(--text);word-break:keep-all;overflow-wrap:break-word;padding-bottom:104px}
@@ -41,6 +43,8 @@ h1,h2,h3{font-family:var(--names);font-weight:700;line-height:1.36;letter-spacin
 /* ---------- 고치는 문장 ---------- */
 .ask h1{font-size:24px;margin:8px 0 4px}
 .ask .forwhat{font-size:16px;line-height:1.5;margin:0 0 4px}
+.ask .fact{font-size:15px;line-height:1.5;margin:0;color:var(--soft)}
+.ask .fact b{color:var(--ink)}
 .say p{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:18px;min-height:56px;white-space:nowrap}
 .say p+p{margin-top:0}
 .blank{position:relative;display:inline-flex;align-items:center;height:48px;background:var(--sheet);border-bottom:2px solid var(--ink);padding:0 10px;font-weight:700;cursor:pointer}
@@ -229,7 +233,8 @@ dialog h2{font-size:22px;margin-bottom:8px}
   .desk .ask,.desk .why{max-width:none;padding-left:0;padding-right:0}
   .desk .paper{grid-column:2;grid-row:1/4}
   .ask h1{font-size:27px;margin:16px 0 8px}
-  .ask .forwhat{font-size:17px;margin:0 0 16px}
+  .ask .forwhat{font-size:17px;margin:0 0 4px}
+  .ask .fact{font-size:17px;margin:0 0 16px}
   .bar{position:static;background:none;border:0;padding:16px 0 0;grid-column:1}
   .desk .why{padding-top:40px}
   .paper .more,.board .jump{display:none}

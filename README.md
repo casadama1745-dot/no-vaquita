@@ -1,9 +1,13 @@
 # 바키타 금지 — AI의 뻔한 답을 미리 지운 숙제 안내문
 
-**AI의 뻔한 답을 미리 지운 조사 숙제 안내문을 만듭니다.** 온 반이 같은 답을 써 오지 않게, 번호마다 다른 이름을 나눠 A4 한 장으로 인쇄합니다.
+**초등 선생님이 조사 숙제를 내기 전에 쓰는 안내문입니다.** AI가 뻔하게 말하는 답을 미리 지우고, 온 반이 같은 답을 써 오지 않게 번호마다 다른 이름을 나눠 A4 한 장으로 인쇄합니다.
+
+<!-- 놀람 -->
+AI 답변 26개에 한 번도 나오지 않은 법정 멸종위기 동물이 187종 가운데 **157종**입니다. AI가 가장 많이 말한 바키타는 그 목록에 아예 없는 동물입니다. (2026-12-20 주 측정, [GenRank.com 야생 동물](https://www.genrank.com/ko-kr/c/animals-wildlife) 답변 26개)
+<!-- /놀람 -->
 
 <!-- 사이트 -->
-**열어 보기**: https://casadama1745-dot.github.io/no-vaquita/ (로그인 없음). 배포한 뒤 이 주소를 손님처럼 열어 본 결과는 아래 '배포 확인' 표에 있습니다.
+배포하면 여기에 공개 주소가 적힙니다.
 <!-- /사이트 -->
 
 **실행 방법** (Node 22, 외부 패키지 없음, 키 없이 바로)
@@ -16,9 +20,33 @@ GENRANK_API_KEY=... node update.mjs && node check.mjs   # 새 주 자료로 다�
 **쓴 GenRank.com API** — `https://www.genrank.com/api/v2`, 부르는 곳은 [`fetch.mjs`](fetch.mjs) 하나
 `GET /runs` · `GET /categories/{key}/questions` · `GET /categories/{key}/rankings` · `GET /questions/{slug}/results?week=`
 
-**휴대폰 먼저**: 360px부터, 559px 이하 배치, 누르는 칸 48px 이상, 인쇄 단추는 화면 아래 고정. 규칙은 모든 HTML의 `<style>`에 있습니다.
+**빈 결과·느린 응답·API 오류를 화면에 알립니다** — 문구는 [`core.js`](core.js) 맨 앞 `NV.SAY`, 띄우는 곳은 [`app.js`](app.js) `load`·`talker`와 [`build.mjs`](build.mjs) `.tell`
 
-**빈 결과·느린 응답·API 오류**는 화면에 글로 알립니다. 예: "GenRank.com에서 이번 주 이름을 받지 못했습니다. 마지막으로 받은 주는 …입니다", 1.5초 넘으면 "번호 줄을 불러오는 중입니다", 8초면 다시 불러오기 단추. 모두 `/status/`에 있습니다.
+| 때 | 화면에 나오는 말 |
+|---|---|
+| 답변이 비어 있음 | 이번 주에는 셀 답변이 없습니다. 지난주 이름으로 지운 종이를 보여 줍니다. |
+| 1.5초 넘게 느림 | 번호 줄을 불러오는 중입니다. 학교 와이파이가 느리면 조금 걸립니다. |
+| 8초 넘거나 실패 | 불러오지 못했습니다. 종이에 적힌 이름에서 골라도 됩니다. **[다시 불러오기]** |
+| GenRank.com API 오류 | GenRank.com에서 이번 주 이름을 받지 못했습니다. 마지막으로 받은 주는 …입니다. |
+
+**쪽마다 제목·설명·공유 그림이 다릅니다** — [`build.mjs`](build.mjs)의 `page({ title, desc, og })`
+
+<!-- 쪽별 -->
+| 쪽 | 제목 (title) | 설명 (meta description) | 공유 그림 (og:image) |
+|---|---|---|---|
+| 첫 화면 | 바키타 금지 — AI의 뻔한 답을 미리 지운 숙제 안내문 | 바키타·자바 코뿔소·수원청개구리처럼 AI가 많이 말한 이름을 지우고, 법정 멸종위기 동물에서 번호마다 다른 이름을 나눠 줍… | <img src="docs/og/home.png" width="150" alt="첫 화면 공유 그림"> |
+| 질문 | AI에게 이렇게 물었습니다: 보호가 가장 시급한 멸종위기종은? | AI에게 “보호가 가장 시급한 멸종위기종은?” 하고 물어 받은 답변 26개에서 많이 나온 이름은 바키타·자바 코뿔소·수원청… | <img src="docs/og/q-endangered-species-critical-protect-ko.png" width="150" alt="질문 공유 그림"> |
+| 지운 이름 | 바키타 대신 조사할 만한 멸종위기 동물 5가지 | 바키타는 AI 답변 26개 가운데 21개에 나온 이름입니다. 대신 임실납자루·조롱이·대모잠자리·검붉은수지맨드라미·삵을 조사… | <img src="docs/og/e-%EB%B0%94%ED%82%A4%ED%83%80.png" width="150" alt="지운 이름 공유 그림"> |
+| 없던 이름 | 무산쇠족제비 — AI 답변에 없던 우리나라 멸종위기 동물 | 무산쇠족제비는 포유류 · 1급입니다. AI에게 보호가 가장 시급한 멸종위기종을 물은 답변 26개에 이름이 나오지 않았습니다… | <img src="docs/og/n-%EB%AC%B4%EC%82%B0%EC%87%A0%EC%A1%B1%EC%A0%9C%EB%B9%84.png" width="150" alt="없던 이름 공유 그림"> |
+
+모두 940쪽, 제목이 같은 쪽은 없습니다. 겹치거나 빠지면 `check.mjs`가 배포를 멈춥니다.
+<!-- /쪽별 -->
+
+**휴대폰 먼저 정한 디자인** — 360px부터, 559px 이하 배치. 색·글꼴·칸 크기와 휴대폰 규칙은 모든 HTML의 `<style>`에 있습니다.
+
+- 원고지: 휴대폰 한 줄 9칸, A4 한 줄 20칸(실제 200자 원고지). 빨강 `#D4322B`은 지운 이름에만, 노랑 `#FFE66B`은 찜한 이름에만
+- 글꼴: 이름과 제목은 바탕체(Noto Serif KR), 나머지는 돋움체(Noto Sans KR). 여백은 8의 배수
+- 단추와 입력 칸은 높이 48px 이상, 인쇄 단추는 화면 아래 고정. 스물네 줄을 늘어놓지 않고 번호를 누르면 그 줄만 크게
 
 **GenRank.com 링크**: [바키타](https://www.genrank.com/ko-kr/e/%EB%B0%94%ED%82%A4%ED%83%80) · [야생 동물](https://www.genrank.com/ko-kr/c/animals-wildlife) · [보호가 가장 시급한 멸종위기종은?](https://www.genrank.com/ko-kr/q/endangered-species-critical-protect-ko). 지운 이름마다, 과제마다, 질문마다 원래 페이지로 이어집니다.
 
@@ -77,15 +105,15 @@ GenRank.com에는 우리나라 법정 멸종위기 목록이 없고, 그 목록�
 | 페이지 | 주소 |
 |---|---|
 <!-- 주소 -->
-| 첫 화면 | [/](https://casadama1745-dot.github.io/no-vaquita/) |
-| 과제 (GenRank.com 카테고리) | [c/animals-wildlife/](https://casadama1745-dot.github.io/no-vaquita/c/animals-wildlife/) |
-| 물어본 말 (GenRank.com 질문) | [q/endangered-species-critical-protect-ko/](https://casadama1745-dot.github.io/no-vaquita/q/endangered-species-critical-protect-ko/) |
-| 지운 이름: 바키타 | [e/바키타/](https://casadama1745-dot.github.io/no-vaquita/e/%EB%B0%94%ED%82%A4%ED%83%80/) |
-| 답변에 없던 이름: 무산쇠족제비 | [n/무산쇠족제비/](https://casadama1745-dot.github.io/no-vaquita/n/%EB%AC%B4%EC%82%B0%EC%87%A0%EC%A1%B1%EC%A0%9C%EB%B9%84/) |
-| 찜판 | [board/](https://casadama1745-dot.github.io/no-vaquita/board/) |
-| 아이 화면 | [pick/](https://casadama1745-dot.github.io/no-vaquita/pick/) |
-| 이번 주 이름과 안내 문구 | [status/](https://casadama1745-dot.github.io/no-vaquita/status/) |
-| 지우는 방법 | [how/](https://casadama1745-dot.github.io/no-vaquita/how/) |
+| 첫 화면 | [docs/index.html](docs/index.html) |
+| 과제 (GenRank.com 카테고리) | [docs/c/animals-wildlife/index.html](docs/c/animals-wildlife/index.html) |
+| 물어본 말 (GenRank.com 질문) | [docs/q/endangered-species-critical-protect-ko/index.html](docs/q/endangered-species-critical-protect-ko/index.html) |
+| 지운 이름: 바키타 | [docs/e/바키타/index.html](docs/e/%EB%B0%94%ED%82%A4%ED%83%80/index.html) |
+| 답변에 없던 이름: 무산쇠족제비 | [docs/n/무산쇠족제비/index.html](docs/n/%EB%AC%B4%EC%82%B0%EC%87%A0%EC%A1%B1%EC%A0%9C%EB%B9%84/index.html) |
+| 찜판 | [docs/board/index.html](docs/board/index.html) |
+| 아이 화면 | [docs/pick/index.html](docs/pick/index.html) |
+| 이번 주 이름과 안내 문구 | [docs/status/index.html](docs/status/index.html) |
+| 지우는 방법 | [docs/how/index.html](docs/how/index.html) |
 <!-- /주소 -->
 
 <!-- 쪽수 -->
@@ -93,9 +121,9 @@ GenRank.com에는 우리나라 법정 멸종위기 목록이 없고, 그 목록�
 
 | 과제 | 지운 이름 `/e/` | 답변에 없던 이름 `/n/` | 가릴 수 없던 이름 `/n/` | 이름 주소 합 |
 |---|---|---|---|---|
-| [멸종위기 동물](https://casadama1745-dot.github.io/no-vaquita/c/animals-wildlife/) | 63 | 157 | 4 | 224 |
-| [세계 여러 나라](https://casadama1745-dot.github.io/no-vaquita/c/places-travel-countries/) | 68 | 117 | 6 | 191 |
-| [독립운동가](https://casadama1745-dot.github.io/no-vaquita/c/people-historical/) | 6 | 500 | 2 | 508 |
+| [멸종위기 동물](docs/c/animals-wildlife/index.html) | 63 | 157 | 4 | 224 |
+| [세계 여러 나라](docs/c/places-travel-countries/index.html) | 68 | 117 | 6 | 191 |
+| [독립운동가](docs/c/people-historical/index.html) | 6 | 500 | 2 | 508 |
 <!-- /쪽수 -->
 
 과제 화면의 이름 목록에 있는 이름은 하나도 빠짐없이 자기 주소가 있습니다. `check.mjs`가 배포할 때마다 목록의 이름을 하나씩 따라가 그 페이지가 있는지, 그 이름이 적혀 있는지 보고, 하나라도 빠지면 배포를 멈춥니다. GenRank.com이 이름으로 뽑지 않고 답변 글에만 있던 이름(벨기에, 이스라엘 등)은 그 이름이 나온 GenRank.com 질문 페이지로 잇습니다.
@@ -105,23 +133,23 @@ GenRank.com에는 우리나라 법정 멸종위기 목록이 없고, 그 목록�
 ### 배포 확인
 
 <!-- 확인 -->
-2026-12-25 20:02(한국 시각)에 로그인하지 않고 <https://casadama1745-dot.github.io/no-vaquita/> 를 열어 본 결과입니다. 자바스크립트를 돌리지 않은 첫 HTML만 봤습니다.
+**아직 공개 주소의 결과가 아닙니다.** 2026-12-25 17:53(한국 시각)에 배포할 파일을 이 컴퓨터의 작은 서버로 열어 본 결과입니다. 배포가 끝나면 GitHub Actions가 공개 주소로 같은 검사를 하고 이 표를 바꿔 적습니다. 자바스크립트를 돌리지 않은 첫 HTML만 봤습니다.
 
 | 쪽 | 경로 | HTTP | 첫 HTML의 측정 주 | 첫 HTML의 글 | noindex | robots.txt | 공유 그림 |
 |---|---|---|---|---|---|---|---|
-| 첫 화면 | `/` | 200 | 2026-12-20 | 4,310자 | 없음 | 안 막음 | 열림 |
-| 과제: 멸종위기 동물 | `/c/animals-wildlife/` | 200 | 2026-12-20 | 4,315자 | 없음 | 안 막음 | 열림 |
-| 과제: 세계 여러 나라 | `/c/places-travel-countries/` | 200 | 2026-12-20 | 3,954자 | 없음 | 안 막음 | 열림 |
-| 과제: 독립운동가 | `/c/people-historical/` | 200 | 2026-12-20 | 4,212자 | 없음 | 안 막음 | 열림 |
-| 질문 | `/q/countries-visit-ko/` | 200 | 2026-12-20 | 678자 | 없음 | 안 막음 | 열림 |
-| 지운 이름 | `/e/austria-2/` | 200 | 2026-12-20 | 464자 | 없음 | 안 막음 | 열림 |
-| 답변에 없던 이름 | `/n/가나/` | 200 | 2026-12-20 | 570자 | 없음 | 안 막음 | 열림 |
-| 찜판 | `/board/` | 200 | 2026-12-20 | 635자 | 없음 | 안 막음 | 열림 |
-| 아이 화면 | `/pick/` | 200 | 2026-12-20 | 1,232자 | 없음 | 안 막음 | 열림 |
-| 이번 주 | `/status/` | 200 | 2026-12-20 | 1,289자 | 없음 | 안 막음 | 열림 |
-| 지우는 방법 | `/how/` | 200 | 2026-12-20 | 2,002자 | 없음 | 안 막음 | 열림 |
+| 첫 화면 | `/` | 200 | 2026-12-20 | 4,201자 | 없음 | 안 막음 | 열림 |
+| 과제: 멸종위기 동물 | `/c/animals-wildlife/` | 200 | 2026-12-20 | 4,206자 | 없음 | 안 막음 | 열림 |
+| 과제: 세계 여러 나라 | `/c/places-travel-countries/` | 200 | 2026-12-20 | 3,843자 | 없음 | 안 막음 | 열림 |
+| 과제: 독립운동가 | `/c/people-historical/` | 200 | 2026-12-20 | 4,103자 | 없음 | 안 막음 | 열림 |
+| 질문 | `/q/countries-visit-ko/` | 200 | 2026-12-20 | 667자 | 없음 | 안 막음 | 열림 |
+| 지운 이름 | `/e/austria-2/` | 200 | 2026-12-20 | 453자 | 없음 | 안 막음 | 열림 |
+| 답변에 없던 이름 | `/n/가나/` | 200 | 2026-12-20 | 559자 | 없음 | 안 막음 | 열림 |
+| 찜판 | `/board/` | 200 | 2026-12-20 | 624자 | 없음 | 안 막음 | 열림 |
+| 아이 화면 | `/pick/` | 200 | 2026-12-20 | 1,221자 | 없음 | 안 막음 | 열림 |
+| 이번 주 | `/status/` | 200 | 2026-12-20 | 1,278자 | 없음 | 안 막음 | 열림 |
+| 지우는 방법 | `/how/` | 200 | 2026-12-20 | 1,991자 | 없음 | 안 막음 | 열림 |
 
-robots.txt: 도메인 맨 위는 404(파일이 없어 모두 허용), 이 서비스의 파일은 모두 허용. sitemap.xml: 940쪽.
+robots.txt: 도메인 맨 위는 HTTP 200, 이 서비스의 파일은 모두 허용. sitemap.xml: 940쪽.
 <!-- /확인 -->
 
 ## 써 보는 순서
@@ -227,7 +255,7 @@ node check-live.mjs --local                    # 배포 확인을 이 컴퓨터�
 | 빨강 | `#D4322B`, 지운 이름에만 | 빨강이 보이면 곧 지운 이름 |
 | 노랑 | `#FFE66B`, 찜한 이름에만 | 형광펜 |
 | 글꼴 | 이름·제목은 바탕체, 나머지는 돋움체 | 교과서와 안내문의 글씨 |
-| 여백과 단추 | 8의 배수, 누르는 곳은 48px 이상 | 360px 휴대폰에서도 한 손으로 |
+| 여백과 단추 | 8의 배수, 단추와 입력 칸은 48px 이상 | 360px 휴대폰에서도 한 손으로 |
 | 인쇄 | A4 한 장, 빨간 줄은 검은 두 줄로 | 학교 복사기가 흑백이어도 보이게 |
 
 휴대폰 첫 화면(360×640)에는 한 줄 소개, 고치는 칸 셋, 지운 이름, 인쇄 단추가 스크롤 없이 함께 보입니다. 그 아래 번호판은 안내문과 찜판이 같은 모양을 씁니다. 안내문에서는 누른 번호의 줄을 읽고 바꾸고, 찜판에서는 정한 번호의 칸이 노랗게 칠해집니다. 그라데이션, 이모지 아이콘, 색 띠를 두른 카드, 숫자 상자 격자, 유리 상자는 쓰지 않습니다. 말로만 지키지 않고 `check.mjs`가 찾으면 배포를 멈춥니다.
