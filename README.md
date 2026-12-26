@@ -7,7 +7,7 @@ AI 답변 26개에 한 번도 나오지 않은 법정 멸종위기 동물이 187
 <!-- /놀람 -->
 
 <!-- 사이트 -->
-배포하면 여기에 공개 주소가 적힙니다.
+**열어 보기**: https://casadama1745-dot.github.io/no-vaquita/ (로그인 없음). 배포한 뒤 이 주소를 손님처럼 열어 본 결과는 아래 '배포 확인' 표에 있습니다.
 <!-- /사이트 -->
 
 **실행 방법** (Node 22, 외부 패키지 없음, 키 없이 바로)
@@ -105,15 +105,15 @@ GenRank.com에는 우리나라 법정 멸종위기 목록이 없고, 그 목록�
 | 페이지 | 주소 |
 |---|---|
 <!-- 주소 -->
-| 첫 화면 | [docs/index.html](docs/index.html) |
-| 과제 (GenRank.com 카테고리) | [docs/c/animals-wildlife/index.html](docs/c/animals-wildlife/index.html) |
-| 물어본 말 (GenRank.com 질문) | [docs/q/endangered-species-critical-protect-ko/index.html](docs/q/endangered-species-critical-protect-ko/index.html) |
-| 지운 이름: 바키타 | [docs/e/바키타/index.html](docs/e/%EB%B0%94%ED%82%A4%ED%83%80/index.html) |
-| 답변에 없던 이름: 무산쇠족제비 | [docs/n/무산쇠족제비/index.html](docs/n/%EB%AC%B4%EC%82%B0%EC%87%A0%EC%A1%B1%EC%A0%9C%EB%B9%84/index.html) |
-| 찜판 | [docs/board/index.html](docs/board/index.html) |
-| 아이 화면 | [docs/pick/index.html](docs/pick/index.html) |
-| 이번 주 이름과 안내 문구 | [docs/status/index.html](docs/status/index.html) |
-| 지우는 방법 | [docs/how/index.html](docs/how/index.html) |
+| 첫 화면 | [/](https://casadama1745-dot.github.io/no-vaquita/) |
+| 과제 (GenRank.com 카테고리) | [c/animals-wildlife/](https://casadama1745-dot.github.io/no-vaquita/c/animals-wildlife/) |
+| 물어본 말 (GenRank.com 질문) | [q/endangered-species-critical-protect-ko/](https://casadama1745-dot.github.io/no-vaquita/q/endangered-species-critical-protect-ko/) |
+| 지운 이름: 바키타 | [e/바키타/](https://casadama1745-dot.github.io/no-vaquita/e/%EB%B0%94%ED%82%A4%ED%83%80/) |
+| 답변에 없던 이름: 무산쇠족제비 | [n/무산쇠족제비/](https://casadama1745-dot.github.io/no-vaquita/n/%EB%AC%B4%EC%82%B0%EC%87%A0%EC%A1%B1%EC%A0%9C%EB%B9%84/) |
+| 찜판 | [board/](https://casadama1745-dot.github.io/no-vaquita/board/) |
+| 아이 화면 | [pick/](https://casadama1745-dot.github.io/no-vaquita/pick/) |
+| 이번 주 이름과 안내 문구 | [status/](https://casadama1745-dot.github.io/no-vaquita/status/) |
+| 지우는 방법 | [how/](https://casadama1745-dot.github.io/no-vaquita/how/) |
 <!-- /주소 -->
 
 <!-- 쪽수 -->
@@ -121,9 +121,9 @@ GenRank.com에는 우리나라 법정 멸종위기 목록이 없고, 그 목록�
 
 | 과제 | 지운 이름 `/e/` | 답변에 없던 이름 `/n/` | 가릴 수 없던 이름 `/n/` | 이름 주소 합 |
 |---|---|---|---|---|
-| [멸종위기 동물](docs/c/animals-wildlife/index.html) | 63 | 157 | 4 | 224 |
-| [세계 여러 나라](docs/c/places-travel-countries/index.html) | 68 | 117 | 6 | 191 |
-| [독립운동가](docs/c/people-historical/index.html) | 6 | 500 | 2 | 508 |
+| [멸종위기 동물](https://casadama1745-dot.github.io/no-vaquita/c/animals-wildlife/) | 63 | 157 | 4 | 224 |
+| [세계 여러 나라](https://casadama1745-dot.github.io/no-vaquita/c/places-travel-countries/) | 68 | 117 | 6 | 191 |
+| [독립운동가](https://casadama1745-dot.github.io/no-vaquita/c/people-historical/) | 6 | 500 | 2 | 508 |
 <!-- /쪽수 -->
 
 과제 화면의 이름 목록에 있는 이름은 하나도 빠짐없이 자기 주소가 있습니다. `check.mjs`가 배포할 때마다 목록의 이름을 하나씩 따라가 그 페이지가 있는지, 그 이름이 적혀 있는지 보고, 하나라도 빠지면 배포를 멈춥니다. GenRank.com이 이름으로 뽑지 않고 답변 글에만 있던 이름(벨기에, 이스라엘 등)은 그 이름이 나온 GenRank.com 질문 페이지로 잇습니다.
